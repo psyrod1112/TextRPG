@@ -1,0 +1,14 @@
+C:\Users\admin\RiderProjects\BssenTextRPG\bin\Debug\net9.0\BssenTextRPG.exe
+C:\Users\admin\RiderProjects\BssenTextRPG\bin\Debug\net9.0\BssenTextRPG.deps.json
+C:\Users\admin\RiderProjects\BssenTextRPG\bin\Debug\net9.0\BssenTextRPG.runtimeconfig.json
+C:\Users\admin\RiderProjects\BssenTextRPG\bin\Debug\net9.0\BssenTextRPG.dll
+C:\Users\admin\RiderProjects\BssenTextRPG\bin\Debug\net9.0\BssenTextRPG.pdb
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.AssemblyInfoInputs.cache
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.AssemblyInfo.cs
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.csproj.CoreCompileInputs.cache
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.dll
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\refint\BssenTextRPG.dll
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.pdb
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\BssenTextRPG.genruntimeconfig.cache
+C:\Users\admin\RiderProjects\BssenTextRPG\obj\Debug\net9.0\ref\BssenTextRPG.dll
