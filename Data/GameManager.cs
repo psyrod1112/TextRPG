@@ -48,6 +48,12 @@ public class GameManager
     
     #endregion
 
+    #region 프로퍼티
+
+    private Player Player { get; set; }
+
+    #endregion
+    
     #region 캐릭터 생성
 
     private void CreateCharacter()
@@ -62,7 +68,7 @@ public class GameManager
         Console.WriteLine($"{name}님이 게임에 접속하셨습니다.");
         
         Console.Write("직업을 선택하세요. \n 1. 전사 \n 2. 궁수 \n 3. 마법사 ");
-        JobTypes jobType = JobTypes.None; //default Type
+        JobTypes job = JobTypes.None; //default Type
         
         string? input =  Console.ReadLine();
         while (true)
@@ -70,13 +76,13 @@ public class GameManager
             switch (input)
             {
                 case "1":
-                    jobType = JobTypes.Warrior;
+                    job = JobTypes.Warrior;
                     break;
                 case "2":
-                    jobType = JobTypes.Archer;
+                    job = JobTypes.Archer;
                     break;
                 case "3":  
-                    jobType = JobTypes.Wizard;
+                    job = JobTypes.Wizard;
                     break;
                 default:
                     Console.WriteLine("잘못된 값을 입력하였습니다. 1, 2, 3 번 중 하나를 입력하세요.");
@@ -85,8 +91,9 @@ public class GameManager
 
             break;
         }
-        
-        Console.WriteLine($"{name}님의 직업은 {jobType}입니다.");
+
+        Player = new Player(name, job);
+        Console.WriteLine($"{name}님의 직업은 {job}입니다.");
     }
 
     #endregion
