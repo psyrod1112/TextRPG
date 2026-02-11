@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BssenTextRPG")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b3ae1c6c58e0db392a0e278625b46f0f5327db7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4ddc05b8db84158ea62ef791e76c80520dd326cb")]
 [assembly: System.Reflection.AssemblyProductAttribute("BssenTextRPG")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BssenTextRPG")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
