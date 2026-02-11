@@ -94,6 +94,11 @@ public class GameManager
 
         Player = new Player(name, job);
         Console.WriteLine($"{name}님의 직업은 {job}입니다.");
+        
+        Console.WriteLine($"{name}님의 HP => {Player.MaxHp}");
+        Console.WriteLine($"{name}님의 Mp => {Player.MaxMp}");
+        Console.WriteLine($"{name}님의 Attack => {Player.AttackPower}");
+        Console.WriteLine($"{name}님의 Defense => {Player.Defense}");
     }
 
     #endregion
