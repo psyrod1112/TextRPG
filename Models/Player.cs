@@ -81,6 +81,17 @@ public class Player : Character
 
     #endregion
 
+    #region 메소드
+
+    public override void DisplayInfo()
+    {
+        base.DisplayInfo();
+        Console.WriteLine($"Gold: {Gold}");
+        Console.WriteLine(($"==============="));
+    }
+
+    #endregion
+
 
 
 }

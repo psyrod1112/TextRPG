@@ -34,7 +34,18 @@ public abstract class Character
     #endregion
 
     #region 메소드
-
+    //공통으로 사용할 메소드들
+    
+    //캐릭터 스텟 출력
+    public virtual void DisplayInfo()
+    {
+        Console.WriteLine($"==== {Name} 정보 ====");
+        Console.WriteLine(($"Level: {Level}"));
+        Console.WriteLine($"HP: {CurrentHp}/{MaxHp}");
+        Console.WriteLine($"MP: {CurrentMp}/{MaxMp}");
+        Console.WriteLine(($"Attack: {AttackPower}"));
+        Console.WriteLine(($"Defense: {Defense}"));
+    }
 
 
     #endregion
