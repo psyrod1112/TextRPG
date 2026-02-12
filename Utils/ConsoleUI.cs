@@ -22,4 +22,24 @@ public class ConsoleUI
 ╚═══════════════════════════════════════════════════════════════════════╝
 ");
     }
+
+    //아무키나 누르면 계속 메시지 출력
+    public static void PressAnyKey()
+    {
+        Console.WriteLine("계속하려면 아무키나 눌러주세요...");
+        Console.ReadKey(true);
+    }
+
+    public static void ShowGameOver()
+    {
+        Console.Clear();
+        Console.WriteLine("\n╔══════════════════════════════════════════╗");
+        Console.WriteLine("║                                          ║");
+        Console.WriteLine("║                Game Over                 ║");
+        Console.WriteLine("║                                          ║");
+        Console.WriteLine("╚══════════════════════════════════════════╝\n");
+        Console.WriteLine("게임을 종료합니다...");
+    }
+    
+
 }
