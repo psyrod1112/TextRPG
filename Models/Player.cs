@@ -19,7 +19,7 @@ public class Player : Character
         maxMp: GetInitMp(job),
         attackPower: GetInitAttack(job),
         defense: GetInitDefense(job),
-        level: 1
+        level: 10
     )
     {
         Job = job;

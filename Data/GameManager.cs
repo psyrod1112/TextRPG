@@ -8,10 +8,10 @@ public class GameManager
     // 싱글톤 패턴 (Singleton Pattern) 구현
 
     #region 싱글톤 패턴
-    
+
     //내부 싱글톤
     private static GameManager instance;
-    
+
     //외부 싱글톤
     public static GameManager Instance
     {
@@ -28,7 +28,7 @@ public class GameManager
 
     public GameManager()
     {
-        
+
     }
 
     #endregion
@@ -40,20 +40,20 @@ public class GameManager
         ConsoleUI.ShowTitle();
         Console.WriteLine("빡센 게임에 오신것을 환영합니다!");
         ConsoleUI.PressAnyKey();
-        
+
         //TODO : 캐릭터 생성
         CreateCharacter();
-        
+        ConsoleUI.PressAnyKey();
         IsRunning = true;
         while (IsRunning)
         {
             ShowMainMenu();
         }
-        
+
         //TODO : 인벤토리 초기화
         //TODO : 초기 아이템 지급
     }
-    
+
     #endregion
 
     #region 프로퍼티
@@ -62,7 +62,7 @@ public class GameManager
     public bool IsRunning { get; private set; } = true;
 
     #endregion
-    
+
     #region 캐릭터 생성
 
     private void CreateCharacter()
@@ -73,15 +73,16 @@ public class GameManager
         {
             name = "무명용사";
         }
-        
+
         Console.WriteLine($"{name}님이 게임에 접속하셨습니다.");
-        
+
         Console.Write("직업을 선택하세요. \n 1. 전사 \n 2. 궁수 \n 3. 마법사 ");
         JobTypes job = JobTypes.None; //default Type
+
         
-        string? input =  Console.ReadLine();
         while (true)
         {
+            string? input = Console.ReadLine();
             switch (input)
             {
                 case "1":
@@ -90,7 +91,7 @@ public class GameManager
                 case "2":
                     job = JobTypes.Archer;
                     break;
-                case "3":  
+                case "3":
                     job = JobTypes.Wizard;
                     break;
                 default:
@@ -103,13 +104,14 @@ public class GameManager
 
         Player = new Player(name, job);
         Console.WriteLine($"{name}님의 직업은 {job}입니다.");
-        
+
         // Console.WriteLine($"{name}님의 HP => {Player.MaxHp}");
         // Console.WriteLine($"{name}님의 Mp => {Player.MaxMp}");
         // Console.WriteLine($"{name}님의 Attack => {Player.AttackPower}");
         // Console.WriteLine($"{name}님의 Defense => {Player.Defense}");
+        Enemy enemy = Enemy.CreateEnemy(Player.Level);
+        enemy.DisplayInfo();
 
-        
     }
 
     #endregion
@@ -124,19 +126,19 @@ public class GameManager
         Console.WriteLine("║                Main Menu                 ║");
         Console.WriteLine("║                                          ║");
         Console.WriteLine("╚══════════════════════════════════════════╝\n");
-        
+
         Console.WriteLine("1. 상태 보기");
         Console.WriteLine("2. 인벤토리");
         Console.WriteLine("3. 상점");
         Console.WriteLine("4. 던전 입장(전투)");
         Console.WriteLine("5. 휴식(Hp/Mp 회복");
         Console.WriteLine("6. 게임 저장\n");
-        
+
         Console.WriteLine("0. 게임 종료");
-        
+
         Console.WriteLine("================================");
         Console.Write("0~6 사이의 값을 입력하세요: ");
-        
+
         String? menuKey = Console.ReadLine();
         switch (menuKey)
         {
@@ -145,15 +147,15 @@ public class GameManager
                 ConsoleUI.PressAnyKey();
                 break;
             case "2":
-                //TODO: 인벤토리 메뉴 
+            //TODO: 인벤토리 메뉴 
             case "3":
-                //TODO: 상점 기능
+            //TODO: 상점 기능
             case "4":
-                //TODO: 던전입장 전투 기능 넣기
+            //TODO: 던전입장 전투 기능 넣기
             case "5":
-                //TODO: 휴식기능 (HP/MP회복 기능) 추가
+            //TODO: 휴식기능 (HP/MP회복 기능) 추가
             case "6":
-                //TODO: 게임 저장 기능
+            //TODO: 게임 저장 기능
             case "0":
                 IsRunning = false;
                 ConsoleUI.PressAnyKey();
@@ -166,9 +168,9 @@ public class GameManager
         
 
     }
-    }
-
+    
     #endregion
+}
 
 
         

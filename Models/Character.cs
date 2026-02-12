@@ -44,8 +44,8 @@ public abstract class Character
         Console.WriteLine(($"Level: {Level}"));
         Console.WriteLine($"HP: {CurrentHp}/{MaxHp}");
         Console.WriteLine($"MP: {CurrentMp}/{MaxMp}");
-        Console.WriteLine(($"Attack: {AttackPower}"));
-        Console.WriteLine(($"Defense: {Defense}"));
+        Console.WriteLine($"Attack: {AttackPower}");
+        Console.WriteLine($"Defense: {Defense}");
     }
 
 
