@@ -101,16 +101,17 @@ public class GameManager
 
             break;
         }
-
+        //입력한 이름, 직업으로 플레이어 생성
         Player = new Player(name, job);
         Console.WriteLine($"{name}님의 직업은 {job}입니다.");
-
-        // Console.WriteLine($"{name}님의 HP => {Player.MaxHp}");
-        // Console.WriteLine($"{name}님의 Mp => {Player.MaxMp}");
-        // Console.WriteLine($"{name}님의 Attack => {Player.AttackPower}");
-        // Console.WriteLine($"{name}님의 Defense => {Player.Defense}");
+        
+        //플레이어 레벨 맞춤 적 생성
         Enemy enemy = Enemy.CreateEnemy(Player.Level);
         enemy.DisplayInfo();
+        
+        
+        
+        ConsoleUI.PressAnyKey();
 
     }
 
