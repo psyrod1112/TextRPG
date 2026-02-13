@@ -19,12 +19,11 @@ public class Player : Character
         maxMp: GetInitMp(job),
         attackPower: GetInitAttack(job),
         defense: GetInitDefense(job),
-        level: 10
+        level: 1
     )
     {
         Job = job;
         Gold = 1000; //초기 골드 설정
-        Console.WriteLine("캐릭터 생성 완료됨!!!!!!!!!");
     }
 
     #endregion
@@ -45,7 +44,7 @@ public class Player : Character
                 return 100;
         }
     }
-
+    
     private static int GetInitMp(JobTypes job)
     {
         switch (job)
@@ -80,6 +79,8 @@ public class Player : Character
         };
 
     #endregion
+    
+    
 
     #region 메소드
 
@@ -89,7 +90,35 @@ public class Player : Character
         Console.WriteLine($"Gold: {Gold}");
         Console.WriteLine(($"==============="));
     }
+    
+    //기본 공격 메소드 (override) Player -> Enemy
+    
+    public override int Attack(Character target)
+    {
+        //TODO: 장착무기 또는 방어구에 따른 추가 데미지 계산
+        int attackDamage = AttackPower;
+        return target.TakeDamage(attackDamage);
 
+    }
+    
+    //스킬 공격 (MP 소모) : Player 전용 메소드
+    public int SkillAttack(Character target)
+    {
+        int mpCast = 15;
+        
+        // 스킬 공격 = 기본 공격 * 1.5배 데미지
+        int skillDamage = (int)(AttackPower * 1.5);
+
+        
+        //MP 소모
+        CurrentMp -= mpCast;
+        
+        //데미지 전달 및 리턴
+        return target.TakeDamage(skillDamage);
+
+    }
+    
+    
     #endregion
 
 

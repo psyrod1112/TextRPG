@@ -1,5 +1,6 @@
 ﻿using TextRPG.Utils;
 using TextRPG.Models;
+using TextRPG.Systems;
 
 namespace TextRPG.Data;
 
@@ -26,10 +27,6 @@ public class GameManager
         }
     }
 
-    public GameManager()
-    {
-
-    }
 
     #endregion
 
@@ -77,7 +74,7 @@ public class GameManager
         Console.WriteLine($"{name}님이 게임에 접속하셨습니다.");
 
         Console.Write("직업을 선택하세요. \n 1. 전사 \n 2. 궁수 \n 3. 마법사 ");
-        JobTypes job = JobTypes.None; //default Type
+        JobTypes job; //default Type
 
         
         while (true)
@@ -107,11 +104,13 @@ public class GameManager
         
         //플레이어 레벨 맞춤 적 생성
         Enemy enemy = Enemy.CreateEnemy(Player.Level);
-        enemy.DisplayInfo();
+        //enemy.DisplayInfo();
+        
+        //전투 테스트 
+        BattleSystem battleSystem = new BattleSystem();
+        bool isPlayerWin = battleSystem.StartBattle(Player, enemy);
         
         
-        
-        ConsoleUI.PressAnyKey();
 
     }
 

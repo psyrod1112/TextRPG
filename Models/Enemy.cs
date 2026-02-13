@@ -39,8 +39,18 @@ public class Enemy : Character
         return new Enemy($"Lv.{enemyLevel} {enemyName}", maxHp, maxMp, attackPower, defense, enemyLevel, goldReward);
         
     }
-
+    
+    //기본 공격 메소드 (override) Enemy -> Player
+    public override int Attack(Character target)
+    {
+        return target.TakeDamage(AttackPower);
+    }
+    
+    
     #endregion
+    
+    
+    
     
     //적 캐릭터 정보 출력
     public override void DisplayInfo()
