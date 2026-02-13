@@ -6,6 +6,9 @@ namespace TextRPG.Data;
 
 public class GameManager
 {
+
+    
+    
     // 싱글톤 패턴 (Singleton Pattern) 구현
 
     #region 싱글톤 패턴
@@ -25,6 +28,12 @@ public class GameManager
 
             return instance;
         }
+        
+    }
+
+    private GameManager()
+    {
+        BattleSystem = new BattleSystem();
     }
 
 
@@ -37,8 +46,10 @@ public class GameManager
         ConsoleUI.ShowTitle();
         Console.WriteLine("빡센 게임에 오신것을 환영합니다!");
         ConsoleUI.PressAnyKey();
-
-        //TODO : 캐릭터 생성
+        
+        
+        
+        //캐릭터 생성
         CreateCharacter();
         ConsoleUI.PressAnyKey();
         IsRunning = true;
@@ -55,7 +66,13 @@ public class GameManager
 
     #region 프로퍼티
 
+    // 플레이어 캐릭터
     public Player? Player { get; private set; }
+    
+    //전투 시스템 초기화
+    public BattleSystem BattleSystem { get; private set; }
+    
+    // 게임 종료 여부
     public bool IsRunning { get; private set; } = true;
 
     #endregion
@@ -102,15 +119,6 @@ public class GameManager
         Player = new Player(name, job);
         Console.WriteLine($"{name}님의 직업은 {job}입니다.");
         
-        //플레이어 레벨 맞춤 적 생성
-        Enemy enemy = Enemy.CreateEnemy(Player.Level);
-        //enemy.DisplayInfo();
-        
-        //전투 테스트 
-        BattleSystem battleSystem = new BattleSystem();
-        bool isPlayerWin = battleSystem.StartBattle(Player, enemy);
-        
-        
 
     }
 
@@ -147,15 +155,25 @@ public class GameManager
                 ConsoleUI.PressAnyKey();
                 break;
             case "2":
-            //TODO: 인벤토리 메뉴 
+                //TODO: 인벤토리 메뉴 
+                ConsoleUI.PressAnyKey();
+                break;
             case "3":
-            //TODO: 상점 기능
+                //TODO: 상점 기능
+                ConsoleUI.PressAnyKey();
+                break;
             case "4":
-            //TODO: 던전입장 전투 기능 넣기
+            // 던전입장 전투 기능 넣기
+                EnterDungeon();
+                break;
             case "5":
-            //TODO: 휴식기능 (HP/MP회복 기능) 추가
+                //TODO: 휴식기능 (HP/MP회복 기능) 추가
+                ConsoleUI.PressAnyKey();
+                break;
             case "6":
-            //TODO: 게임 저장 기능
+                //TODO: 게임 저장 기능
+                ConsoleUI.PressAnyKey();
+                break;
             case "0":
                 IsRunning = false;
                 ConsoleUI.PressAnyKey();
@@ -169,6 +187,25 @@ public class GameManager
 
     }
     
+    #endregion
+
+    #region 메뉴 기능
+
+    //던전 입장
+    private void EnterDungeon()
+    {
+        Console.Clear();
+        Console.WriteLine("\n던전에 입장합니다...");
+        //적 캐릭터 생성
+        Enemy enemy = Enemy.CreateEnemy(Player.Level);
+        
+        //전투 시작
+        BattleSystem.StartBattle(Player, enemy);
+        Console.WriteLine("\n던전 탐험을 마치고 마을로 돌아갑니다...");
+        ConsoleUI.PressAnyKey();
+
+    }
+
     #endregion
 }
 

@@ -23,15 +23,37 @@ public class BattleSystem
         while (player.IsAlive && enemy.IsAlive)
         {
             Console.WriteLine($"========= 턴 {turn} ==========");
-            //TODO: 플레이어 턴
-            PlayerTurn(player, enemy);
+            //플레이어 턴
+            if(PlayerTurn(player, enemy))
+            {
+                Console.WriteLine("\n전투에서 도망쳤습니다...");
+                return false;
+            }
             //TODO: 적 사망여부 판단
+            if (!enemy.IsAlive)
+            {
+                break;
+            }
             //TODO: 적 턴
+            EnemyTurn(player, enemy);
+            
             turn++;
         }
         
         //전투 결과 반환
-        return player.IsAlive;
+        if (player.IsAlive)
+        {
+            int gainGold = enemy.GoldReward;
+            Console.WriteLine("\n전투에서 승리했습니다.");
+            player.GainGold(gainGold);
+            return true;
+        }
+        else
+        {
+            Console.WriteLine("\n전투에서 패배했습니다...");
+            return false;
+        }
+        
     }
 
     #endregion
@@ -39,7 +61,7 @@ public class BattleSystem
     #region 플레이어 턴
 
     // 플레이어 턴 (1. 공격 2. 스킬 3. 도망)
-    public void PlayerTurn(Player player, Enemy enemy)
+    public bool PlayerTurn(Player player, Enemy enemy)
     {
         Console.WriteLine($"\n{player.Name}님의 턴입니다!");
         Console.WriteLine(($"HP: {player.CurrentHp}/{player.MaxHp} | MP: {player.CurrentMp}/{player.MaxMp}"));
@@ -61,7 +83,7 @@ public class BattleSystem
                     int damage = player.Attack(enemy);
                     Console.WriteLine($"{player.Name}의 공격! {enemy.Name}에게 {damage}만큼의 피해를 입혔다!");
                     Console.WriteLine($"{enemy.Name}의 남은 HP: {enemy.CurrentHp}/{enemy.MaxHp}");
-                    break;
+                    return false;
                 case "2":
                     //스킬 공격
                     //스킬 사용 전에 MP 체크
@@ -74,16 +96,41 @@ public class BattleSystem
                     int skillDamage = player.SkillAttack(enemy);
                     Console.WriteLine($"{player.Name}의 스킬 공격! {enemy.Name}에게 {skillDamage}만큼의 피해를 입혔다!");
                     Console.WriteLine($"{enemy.Name}의 남은 HP: {enemy.CurrentHp}/{enemy.MaxHp}");
-                    break;
+                    return false;
                     
                 case "3":
                     //도망 시도(난수)
+                    Random random = new Random();
+                    if (random.NextDouble() < 0.5)
+                    {
+                        Console.WriteLine("\n도망에 성공했습니다!");
+                        return true;
+                    }
+                    else
+                    {
+                        Console.WriteLine("\n도망에 실패했습니다ㅜㅜ");
+                        return false;
+                    }
+                    
+                    
                 default:
                     Console.WriteLine("잘못된 입력입니다. 다시 선택해주세요.");
                     break;
             }
         }
         
+    }
+
+    #endregion
+
+    #region 적 턴
+
+    private void EnemyTurn(Player player, Enemy enemy)
+    {
+        Console.WriteLine($"{enemy.Name}의 턴!");
+        int damage = enemy.Attack(player);
+        Console.WriteLine($"{enemy.Name}의 공격! {player.Name}에게 {damage}만큼의 피해를 입혔다!");
+        Console.WriteLine($"{player.Name}의 남은 HP: {player.CurrentHp}/{player.MaxHp}");
     }
 
     #endregion

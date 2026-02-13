@@ -118,6 +118,12 @@ public class Player : Character
 
     }
     
+    //골드 획득 메서드
+    public void GainGold(int amount)
+    {
+        Gold += amount;
+        Console.WriteLine($"{amount}만큼의 골드 획득! 총 골드량 : {Gold}");
+    }
     
     #endregion
 
