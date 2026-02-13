@@ -48,18 +48,27 @@ public class GameManager
         ConsoleUI.PressAnyKey();
         
         
-        
+
         //캐릭터 생성
         CreateCharacter();
         ConsoleUI.PressAnyKey();
+        
+        //인벤토리 초기화
+        Inventory = new InventorySystem();
+        
+        //초기 아이템 지급
+        SetupInitItems();
+        ConsoleUI.PressAnyKey();
+        
+        
         IsRunning = true;
         while (IsRunning)
         {
             ShowMainMenu();
         }
 
-        //TODO : 인벤토리 초기화
-        //TODO : 초기 아이템 지급
+        
+        
     }
 
     #endregion
@@ -71,6 +80,9 @@ public class GameManager
     
     //전투 시스템 초기화
     public BattleSystem BattleSystem { get; private set; }
+    
+    //인벤토리 시스템 초기화
+    public InventorySystem Inventory { get; private set; }
     
     // 게임 종료 여부
     public bool IsRunning { get; private set; } = true;
@@ -117,11 +129,26 @@ public class GameManager
         }
         //입력한 이름, 직업으로 플레이어 생성
         Player = new Player(name, job);
-        Console.WriteLine($"{name}님의 직업은 {job}입니다.");
+        Console.WriteLine($"[{name}]님의 직업은 {job}입니다.");
+        
         
 
     }
-
+    //초기 아이템 지급
+    private void SetupInitItems()
+    {
+        //기본장비
+        Inventory.AddItem(Equipment.CreateWeapon("목검"));
+        Inventory.AddItem(Equipment.CreateArmor("천갑옷"));
+        Console.WriteLine("\n초기 장비가 지급되었습니다!");
+        
+        //포션지급
+        Inventory.AddItem(Consumable.CreatePotion("체력포션"));
+        Inventory.AddItem(Consumable.CreatePotion("체력포션"));
+        Inventory.AddItem(Consumable.CreatePotion("마나포션"));
+        Console.WriteLine("\n초기 물약이 지급되었습니다!");
+        
+    }
     #endregion
 
     #region 메인 메뉴
@@ -155,7 +182,8 @@ public class GameManager
                 ConsoleUI.PressAnyKey();
                 break;
             case "2":
-                //TODO: 인벤토리 메뉴 
+                //인벤토리 메뉴 
+                Inventory.ShowInventoryMenu();
                 ConsoleUI.PressAnyKey();
                 break;
             case "3":
