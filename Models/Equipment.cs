@@ -35,7 +35,9 @@ public class Equipment : Item
     public override bool Use(Player player)
     {
         //장비 착용 로직 구현
-        return true; 
+        player.EquipItem(this);
+        
+        return true; //사용가능하고 Use하게 됨 or 사용 불가능
     }
 
     #region 장착아이템 생성 메서드

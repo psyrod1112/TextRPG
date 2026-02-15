@@ -1,4 +1,6 @@
 ﻿
+using TextRPG.Utils;
+
 namespace TextRPG.Models;
 
 public class Consumable : Item
@@ -40,10 +42,12 @@ public class Consumable : Item
             {
                 isUsed = true;
                 Console.WriteLine($"[{Name}]사용! HP +{healedHp} 회복됨!");
+                ConsoleUI.PressAnyKey();
             }
             else
             {
                 Console.WriteLine("HP가 이미 최대치 입니다.");
+                ConsoleUI.PressAnyKey();
             }
         }
         

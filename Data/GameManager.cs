@@ -47,8 +47,6 @@ public class GameManager
         Console.WriteLine("빡센 게임에 오신것을 환영합니다!");
         ConsoleUI.PressAnyKey();
         
-        
-
         //캐릭터 생성
         CreateCharacter();
         ConsoleUI.PressAnyKey();
@@ -67,8 +65,6 @@ public class GameManager
             ShowMainMenu();
         }
 
-        
-        
     }
 
     #endregion
@@ -138,9 +134,17 @@ public class GameManager
     private void SetupInitItems()
     {
         //기본장비
-        Inventory.AddItem(Equipment.CreateWeapon("목검"));
-        Inventory.AddItem(Equipment.CreateArmor("천갑옷"));
-        Console.WriteLine("\n초기 장비가 지급되었습니다!");
+        //Inventory.AddItem(Equipment.CreateWeapon("목검"));
+        //Inventory.AddItem(Equipment.CreateArmor("천갑옷"));
+        //Console.WriteLine("\n초기 장비가 지급되었습니다!");
+        var weapon = Equipment.CreateWeapon("목검");
+        var armor = Equipment.CreateArmor("천갑옷");
+        //var 문법 많이 쓰임. 익숙해져야 함
+        Inventory.AddItem(weapon);
+        Inventory.AddItem(armor);
+
+        Player.EquipItem(weapon);
+        Player.EquipItem(armor);
         
         //포션지급
         Inventory.AddItem(Consumable.CreatePotion("체력포션"));
@@ -183,7 +187,7 @@ public class GameManager
                 break;
             case "2":
                 //인벤토리 메뉴 
-                Inventory.ShowInventoryMenu();
+                Inventory.ShowInventoryMenu(Player);
                 ConsoleUI.PressAnyKey();
                 break;
             case "3":
@@ -231,7 +235,7 @@ public class GameManager
         BattleSystem.StartBattle(Player, enemy);
         Console.WriteLine("\n던전 탐험을 마치고 마을로 돌아갑니다...");
         ConsoleUI.PressAnyKey();
-
+        
     }
 
     #endregion
