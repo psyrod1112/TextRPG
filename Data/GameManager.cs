@@ -210,8 +210,8 @@ public class GameManager
                 ConsoleUI.PressAnyKey();
                 break;
             case "6":
-                //TODO: 게임 저장 기능
-                ConsoleUI.PressAnyKey();
+                //게임 저장 기능
+                SaveGame();
                 break;
             case "0":
                 IsRunning = false;
@@ -273,6 +273,27 @@ public class GameManager
         
     }
     
+    #endregion
+
+    #region 저장/로드 기능
+
+    //저장 기능
+    private void SaveGame()
+    {
+        if (Player == null || Inventory == null)
+        {
+            Console.WriteLine("\n저장할 게임 데이터가 없습니다.");
+            ConsoleUI.PressAnyKey();
+            return;
+        }
+
+        if (SaveLoadSystem.SaveGame(Player, Inventory))
+        {
+            Console.WriteLine("\n정상적으로 게임이 저장되었습니다!");
+            ConsoleUI.PressAnyKey();
+        }
+    }
+
     #endregion
 }
 
