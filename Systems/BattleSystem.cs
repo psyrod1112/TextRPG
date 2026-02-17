@@ -29,12 +29,12 @@ public class BattleSystem
                 Console.WriteLine("\n전투에서 도망쳤습니다...");
                 return false;
             }
-            //TODO: 적 사망여부 판단
+            //적 사망여부 판단
             if (!enemy.IsAlive)
             {
                 break;
             }
-            //TODO: 적 턴
+            //적 턴
             EnemyTurn(player, enemy);
             
             turn++;

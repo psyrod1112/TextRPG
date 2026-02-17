@@ -45,6 +45,7 @@ public class Equipment : Item
     //무기 생성 메서드
     public static Equipment CreateWeapon(string weaponType)
     {
+        Equipment equipment;
         switch (weaponType)
         {
             case "목검":
@@ -56,6 +57,8 @@ public class Equipment : Item
             default:
                 return null;
         }
+        
+        
     }
     
     //방어구 생성 메서드(express 문법)

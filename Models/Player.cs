@@ -205,6 +205,14 @@ public class Player : Character
 
         return null;
     }
+
+    public void SpendGold(int amount)
+    {
+        if (amount < Gold)
+        {
+            Gold -= amount;
+        }
+    }
     
     
     #endregion

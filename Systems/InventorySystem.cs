@@ -27,7 +27,11 @@ public class InventorySystem
     //아이템 추가
     public void AddItem(Item item)
     {
-        Items.Add(item);
+        int index = Items.FindIndex(x => x.Type > item.Type);
+        if (index < 0) index = Items.Count;
+
+        Items.Insert(index, item);
+
         Console.WriteLine($"[{item.Name}]을 인벤토리에 추가했습니다.");
     }
     
@@ -183,6 +187,16 @@ public class InventorySystem
             
         }
         
+    }
+
+    public Item? GetItem(int index)
+    {
+        if (index > 0 && index <= Items.Count)
+        {
+            return Items[index - 1];
+        }
+
+        return null;
     }
 
     #endregion

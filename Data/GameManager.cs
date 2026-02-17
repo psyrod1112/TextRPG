@@ -33,7 +33,10 @@ public class GameManager
 
     private GameManager()
     {
+        //시스템 초기화
         BattleSystem = new BattleSystem();
+        Inventory = new InventorySystem();
+        Shop = new ShopSystem();
     }
 
 
@@ -51,8 +54,7 @@ public class GameManager
         CreateCharacter();
         ConsoleUI.PressAnyKey();
         
-        //인벤토리 초기화
-        Inventory = new InventorySystem();
+        
         
         //초기 아이템 지급
         SetupInitItems();
@@ -79,6 +81,9 @@ public class GameManager
     
     //인벤토리 시스템 초기화
     public InventorySystem Inventory { get; private set; }
+    
+    //상점 시스템 초기화
+    public ShopSystem Shop { get; private set; }
     
     // 게임 종료 여부
     public bool IsRunning { get; private set; } = true;
@@ -170,7 +175,7 @@ public class GameManager
         Console.WriteLine("2. 인벤토리");
         Console.WriteLine("3. 상점");
         Console.WriteLine("4. 던전 입장(전투)");
-        Console.WriteLine("5. 휴식(Hp/Mp 회복");
+        Console.WriteLine("5. 휴식(Hp/Mp) 회복");
         Console.WriteLine("6. 게임 저장\n");
 
         Console.WriteLine("0. 게임 종료");
@@ -191,7 +196,8 @@ public class GameManager
                 ConsoleUI.PressAnyKey();
                 break;
             case "3":
-                //TODO: 상점 기능
+                //상점 기능
+                Shop.ShowShopMenu(Player, Inventory);
                 ConsoleUI.PressAnyKey();
                 break;
             case "4":
@@ -199,7 +205,8 @@ public class GameManager
                 EnterDungeon();
                 break;
             case "5":
-                //TODO: 휴식기능 (HP/MP회복 기능) 추가
+                //휴식기능 (HP/MP회복 기능) 추가
+                Rest();
                 ConsoleUI.PressAnyKey();
                 break;
             case "6":
@@ -237,7 +244,35 @@ public class GameManager
         ConsoleUI.PressAnyKey();
         
     }
+    
+    //휴식 (Hp/Mp)회복
+    private void Rest()
+    {
+        //상수(Constant)
+        const int restCost = 50;
+        Console.Clear();
+        Console.WriteLine("\n여관에서 휴식을 취합니다...");
+        Console.WriteLine($"\n[여관 비용: {restCost}골드]");
 
+        if (Player.Gold < restCost)
+        {
+            Console.WriteLine("\n골드가 부족합니다.");
+            ConsoleUI.PressAnyKey();
+            return;
+        }
+        Console.Write("\n휴식을 취하겠습니까? (y/n): ");
+        if (Console.ReadLine().ToLower() == "y")
+        {
+            Player.SpendGold(restCost);
+            Player.HealHp(Player.MaxHp);
+            Player.HealMp(Player.MaxMp);
+            Console.WriteLine("\n휴식을 취했습니다. HP와 MP모두 회복되었습니다.");
+            ConsoleUI.PressAnyKey();
+        }
+        
+        
+    }
+    
     #endregion
 }
 

@@ -11,9 +11,9 @@ public enum JobTypes
 //아이템 타입
 public enum ItemType
 {
-    Weapon,
-    Armor,
-    Potion
+    Weapon = 0,
+    Armor = 1,
+    Potion = 2
 }
 
 //장비 슬롯 타입
