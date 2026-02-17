@@ -4,8 +4,8 @@ public class Player : Character
 {
     #region 프로퍼티
 
-    public JobTypes Job { get; private set; }
-    public int Gold { get; private set; }
+    public JobTypes Job { get; set; }
+    public int Gold { get; set; }
     
     //장착 무기
     public Equipment? EquipedWeapon  { get; private set; }

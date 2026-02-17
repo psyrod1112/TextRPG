@@ -35,7 +35,7 @@ public class GameManager
     {
         //시스템 초기화
         BattleSystem = new BattleSystem();
-        Inventory = new InventorySystem();
+        
         Shop = new ShopSystem();
     }
 
@@ -44,22 +44,25 @@ public class GameManager
 
     #region 게임 시작/종료
 
-    public void StartGame()
+    public void StartGame(bool loadedGame = false)
     {
         ConsoleUI.ShowTitle();
         Console.WriteLine("빡센 게임에 오신것을 환영합니다!");
         ConsoleUI.PressAnyKey();
+
+        if (!loadedGame)
+        {
+            //캐릭터 생성
+            CreateCharacter();
+            ConsoleUI.PressAnyKey();
         
-        //캐릭터 생성
-        CreateCharacter();
-        ConsoleUI.PressAnyKey();
+            //인벤토리 초기화
+            Inventory = new InventorySystem();
         
-        
-        
-        //초기 아이템 지급
-        SetupInitItems();
-        ConsoleUI.PressAnyKey();
-        
+            //초기 아이템 지급
+            SetupInitItems();
+            ConsoleUI.PressAnyKey();
+        }
         
         IsRunning = true;
         while (IsRunning)
@@ -292,6 +295,23 @@ public class GameManager
             Console.WriteLine("\n정상적으로 게임이 저장되었습니다!");
             ConsoleUI.PressAnyKey();
         }
+    }
+    
+    //로드 기능
+    public bool LoadGame()
+    {
+        var saveData = SaveLoadSystem.LoadGame();
+        if (saveData == null) return false;
+        //1. Player 복원
+        Player = SaveLoadSystem.LoadPlayer(saveData);
+        //2. Inventory 복원
+        Inventory = SaveLoadSystem.LoadInventory(saveData.itemData, Player);
+        //3. 장착 아이템 복원
+        SaveLoadSystem.LoadEquipedItems(Player,saveData.playerData, Inventory);
+        
+        Console.WriteLine("게임을 불러왔습니다");
+        ConsoleUI.PressAnyKey();
+        return true;
     }
 
     #endregion

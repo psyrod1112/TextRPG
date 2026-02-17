@@ -62,8 +62,8 @@ public class SaveLoadSystem
         playerData.AttackPower = player.AttackPower;
         playerData.Defense = player.Defense;
         playerData.Gold = player.Gold;
-        playerData.EquipedWeaponName = player.EquipedWeapon.Name;
-        playerData.EquipedArmorName = player.EquipedArmor.Name;
+        playerData.EquipedWeaponName = player.EquipedWeapon?.Name;
+        playerData.EquipedArmorName = player.EquipedArmor?.Name;
         return playerData;
     }
     
@@ -82,7 +82,7 @@ public class SaveLoadSystem
                 itemData.ItemType = "Equipment";
                 itemData.Slot = equipment.Slot.ToString();
             }
-            else if (item is Consumable consumable)
+            else if (item is Consumable)
             {
                 itemData.ItemType = "Consumable";
             }
@@ -92,6 +92,120 @@ public class SaveLoadSystem
         return itemDataList;
     }
 
+
+    #endregion
+
+    #region 불러오기
+
+    //저장 파일 여부 확인
+    public static bool IsSaveFileExist()
+    {
+        return File.Exists(SaveFilePath);
+    }
+    
+    public static GameSaveData? LoadGame()
+    {
+        try
+        {
+            //1. JSON파일에서 문자열 읽기
+            string jsonString = File.ReadAllText(SaveFilePath);
+            
+            //2. JSON 문자열 -> DTO 변환
+            var saveData = JsonSerializer.Deserialize<GameSaveData>(jsonString, jsonOptions);
+            Console.WriteLine("\n게임 데이터가 로드되었습니다!");
+            return saveData;
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+            return null;
+        }
+    }
+    
+    //playerData DTO를 Player 클래스로 변환 메서드
+    public static Player? LoadPlayer(GameSaveData saveData)
+    {
+        //JobType : 문자열 -> enum
+        JobTypes job = Enum.Parse<JobTypes>(saveData.playerData.Job);
+        // Player객체 생성
+        Player loadedPlayer = new Player(saveData.playerData.Name, job);
+        
+        // 스텟 설정
+        loadedPlayer.CurrentHp = saveData.playerData.CurrentHp;
+        loadedPlayer.CurrentMp = saveData.playerData.CurrentMp;
+        loadedPlayer.AttackPower = saveData.playerData.AttackPower;
+        loadedPlayer.Defense = saveData.playerData.Defense;
+        loadedPlayer.Gold =  saveData.playerData.Gold;
+        loadedPlayer.Level = saveData.playerData.Level;
+        
+        //loadedPlayer.EquipedWeapon = Equipment
+        
+        return loadedPlayer;
+    }
+    
+    //ItemData DTO를 Inventory 클래스로 변환 메서드
+    public static InventorySystem LoadInventory(List<ItemData> itemDataList, Player player)
+    {
+        var inventory = new InventorySystem();
+        foreach (var itemData in itemDataList)
+        {
+            Item? item = null;
+            if (itemData.ItemType == "Equipment")
+            {
+                //장착 슬롯 확인
+                var slot = Enum.Parse<EquipmentSlot>(itemData.Slot);
+                if (slot == EquipmentSlot.Weapon)
+                {
+                    item = Equipment.CreateWeapon(itemData.Name);
+                }
+                else if (slot == EquipmentSlot.Armor)
+                {
+                    item = Equipment.CreateArmor(itemData.Name);
+                }
+            }
+            else if (itemData.ItemType == "Consumable")
+            {
+                item = Consumable.CreatePotion(itemData.Name);
+            }
+            if (item != null)
+                inventory.AddItem(item);
+        }
+        return  inventory;
+    }
+    //저장된 장착 아이템 복원 메서드 (무기/ 방어구)
+    public static void LoadEquipedItems(Player player, PlayerData data, InventorySystem inventory)
+    {
+        //무기 장착 복원
+        if (!string.IsNullOrEmpty(data.EquipedWeaponName))
+        {
+            for (int i = 1; i <= inventory.Count; i++)
+            {
+                var item = inventory.GetItem(i);
+                if (item is Equipment equipment && equipment.Slot == EquipmentSlot.Weapon &&
+                    equipment.Name == data.EquipedWeaponName)
+                {
+                    player.EquipItem(equipment);
+                    break;
+                }
+            }
+        }
+        //방어구 장착 복원
+        if (!string.IsNullOrEmpty(data.EquipedArmorName))
+        {
+            for (int i = 1; i <= inventory.Count; i++)
+            {
+                var item = inventory.GetItem(i);
+                if (item is Equipment equipment && equipment.Slot == EquipmentSlot.Armor &&
+                    equipment.Name == data.EquipedArmorName)
+                {
+                    player.EquipItem(equipment);
+                    break;
+                }
+            }
+        }
+    }
+    //아이템 생성 -> Inventory 추가
+    
 
     #endregion
     
